@@ -1,0 +1,16 @@
+{
+  "name": "simple-hash-check",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Simple Hash Check: checks downloaded files with SHA-256 and other hashes",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build --no-bundle",
+    "bundle": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "license": "GPL-3.0-or-later"
+}

@@ -1,0 +1,35 @@
+[package]
+name = "simple-hash-check"
+version = "0.1.0"
+description = "Simple Hash Check: checks downloaded files with SHA-256 and other hashes"
+license = "GPL-3.0-or-later"
+authors = ["fribbynetwork"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Impronte: librerie RustCrypto e BLAKE3, tutte in Rust
+sha2 = "0.10"
+sha1 = "0.10"
+md-5 = "0.10"
+blake3 = "1"
+crc32fast = "1"
+# Appunti dal Rust: dalla pagina WebView2 chiederebbe il permesso a ogni «Incolla»
+arboard = { version = "3", default-features = false }
+# Controllo degli aggiornamenti ed elenco delle impronte di daticloud.it
+# (TLS con ring, come negli altri programmi: niente aws-lc, che vuole altri strumenti per compilare)
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
