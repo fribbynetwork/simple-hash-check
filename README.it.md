@@ -79,4 +79,4 @@ Dopo aver modificato solo i file in `src/`, tocca `src-tauri/src/main.rs` perch�
 ## Licenza
 
 © 2026 [fribbynetwork](https://www.fribbynetwork.net/). GPL-3.0-or-later: vedi [LICENSE](LICENSE). Le librerie Rust
-usate (RustCrypto, BLAKE3, Tauri…) sono MIT, Apache-2.0 o CC0.
+usate (RustCrypto, BLAKE3, Tauri…) hanno ciascuna la propria licenza, soprattutto MIT e Apache-2.0.

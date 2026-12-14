@@ -78,4 +78,4 @@ After editing only files under `src/`, touch `src-tauri/src/main.rs` so they are
 ## License
 
 © 2026 [fribbynetwork](https://www.fribbynetwork.net/). GPL-3.0-or-later: see [LICENSE](LICENSE). The Rust libraries
-used (RustCrypto, BLAKE3, Tauri…) are MIT, Apache-2.0 or CC0.
+used (RustCrypto, BLAKE3, Tauri…) each have their own license, mostly MIT and Apache-2.0.
