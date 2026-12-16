@@ -8,6 +8,14 @@ const listen = TAURI.event.listen;
 const $ = (q) => document.querySelector(q);
 const $$ = (q) => [...document.querySelectorAll(q)];
 
+// La X in alto a destra fa come il pulsante indicato in data-come («Chiudi» o «Più tardi»)
+document.addEventListener('click', (e) => {
+  const x = e.target.closest('.x-chiudi');
+  if (!x) return;
+  const pulsante = document.getElementById(x.dataset.come);
+  if (pulsante) pulsante.click(); else x.closest('dialog').close();
+});
+
 /** Gli algoritmi, nell'ordine in cui si mostrano */
 const ALG = ['sha256', 'sha1', 'md5', 'sha512', 'blake3', 'crc32'];
 const NOMI = { sha256: 'SHA-256', sha1: 'SHA-1', md5: 'MD5', sha512: 'SHA-512', blake3: 'BLAKE3', crc32: 'CRC32' };

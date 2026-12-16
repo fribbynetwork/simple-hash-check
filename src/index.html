@@ -42,7 +42,10 @@
 </div>
 
 <dialog id="impostazioni">
-  <h2 data-i="set.title"></h2>
+  <div class="testata">
+    <h2 data-i="set.title"></h2>
+    <span class="x-chiudi" role="button" data-come="i-chiudi" data-i-title="dlg.close">✕</span>
+  </div>
   <div class="due">
     <label><span data-i="set.language"></span>
       <select id="i-lingua">
@@ -82,7 +85,10 @@
 </dialog>
 
 <dialog id="aggiorna">
-  <h2 data-i="upd.title"></h2>
+  <div class="testata">
+    <h2 data-i="upd.title"></h2>
+    <span class="x-chiudi" role="button" data-come="agg-dopo" data-i-title="dlg.close">✕</span>
+  </div>
   <p id="agg-testo" class="testo-lungo"></p>
   <div class="azioni">
     <button id="agg-salta" data-i="upd.skip"></button>
@@ -93,7 +99,10 @@
 </dialog>
 
 <dialog id="messaggio">
-  <h2 id="m-titolo"></h2>
+  <div class="testata">
+    <h2 id="m-titolo"></h2>
+    <span class="x-chiudi" role="button" data-come="m-ok" data-i-title="dlg.close">✕</span>
+  </div>
   <p id="m-testo" class="testo-lungo"></p>
   <div class="azioni"><div class="spazio"></div><button id="m-ok" class="primario" data-i="dlg.close"></button></div>
 </dialog>
