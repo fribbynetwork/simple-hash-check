@@ -172,7 +172,8 @@ mod tests {
     use super::*;
 
     fn prova(contenuto: &[u8]) -> Risultato {
-        let dir = std::env::temp_dir().join(format!("shc-prova-{}", std::process::id()));
+        // Una cartella per ogni chiamata: le prove girano insieme e ognuna cancella la sua
+        let dir = std::env::temp_dir().join(format!("shc-prova-{}-{}", std::process::id(), contenuto.len()));
         std::fs::create_dir_all(&dir).unwrap();
         let f = dir.join(format!("f{}", contenuto.len()));
         std::fs::write(&f, contenuto).unwrap();
