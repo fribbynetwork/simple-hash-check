@@ -4,6 +4,7 @@
 
 mod aggiorna;
 mod daticloud;
+mod finestra;
 mod impronte;
 mod somme;
 
@@ -76,6 +77,11 @@ fn file_impostazioni() -> PathBuf {
     cartella_dati().join("simple-hash-check.json")
 }
 
+/// Vero dentro un pacchetto Flatpak (il file c'è solo lì): gli aggiornamenti si installano in un altro modo
+fn in_flatpak() -> bool {
+    cfg!(target_os = "linux") && Path::new("/.flatpak-info").exists()
+}
+
 // ---------------------------------------------------------------- comandi
 
 /// Versione, cartella dei dati e i file passati all'avvio («Invia a», «Apri con», riga di comando)
@@ -86,6 +92,7 @@ fn sistema(app: AppHandle) -> serde_json::Value {
         "versione": app.package_info().version.to_string(),
         "cartella": cartella_dati().to_string_lossy(),
         "avvio": avvio,
+        "flatpak": in_flatpak(),
     })
 }
 
@@ -262,7 +269,7 @@ fn main() {
             if modo_portatile() {
                 finestra = finestra.data_directory(cartella_dati().join(if cfg!(windows) { "" } else { "webview" }));
             }
-            finestra.build()?;
+            finestra::apri(finestra, cartella_dati())?;
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

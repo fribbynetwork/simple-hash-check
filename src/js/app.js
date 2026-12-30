@@ -85,11 +85,11 @@ function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 function fmtByte(n) {
   if (!isFinite(n) || n < 0) n = 0;
-  const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+  const u = lingua === 'fr' ? ['o', 'Ko', 'Mo', 'Go', 'To'] : ['B', 'KB', 'MB', 'GB', 'TB'];
   let i = 0;
   while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
   const s = i === 0 ? String(Math.round(n)) : n.toFixed(n >= 100 ? 0 : 1);
-  return (lingua === 'it' ? s.replace('.', ',') : s) + ' ' + u[i];
+  return (lingua === 'en' ? s : s.replace('.', ',')) + ' ' + u[i];
 }
 
 /** Un errore del programma («codice» o «codice|dettaglio») nella lingua scelta */
@@ -630,7 +630,7 @@ async function controllaAggiornamenti(manuale) {
 function mostraAggiornamento(r) {
   const d = $('#aggiorna');
   if (d.open) return;
-  $('#agg-testo').textContent = t('upd.text', r.ultima, r.attuale);
+  $('#agg-testo').textContent = t(sistema.flatpak ? 'upd.text_flatpak' : 'upd.text', r.ultima, r.attuale);
   $('#agg-scarica').onclick = () => {
     d.close();
     invoke('apri_sito', { chiave: 'pagina', lingua }).catch(mostraErrore);

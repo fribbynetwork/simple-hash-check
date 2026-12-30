@@ -69,9 +69,68 @@ jobs:
           path: ${{ matrix.file }}
           if-no-files-found: error
 
+  # Il pacchetto Flatpak: l'eseguibile del .deb sopra il runtime GNOME (flatpak/*.yml). Non è firmato: la firma e
+  # l'archivio con gli aggiornamenti si fanno sul server di daticloud.it, la chiave non sta su GitHub.
+  flatpak:
+    if: github.server_url == 'https://github.com'
+    needs: build
+    runs-on: ubuntu-24.04
+    env:
+      ID: net.fribbynetwork.simplehashcheck
+      FLATHUB: https://dl.flathub.org/repo/flathub.flatpakrepo
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: simple-hash-check-linux
+          path: linux
+
+      - name: Strumenti
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder appstream desktop-file-utils dbus xvfb
+          # Ubuntu 24.04 blocca gli spazi dei nomi degli utenti, che servono alla sandbox di flatpak
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          flatpak remote-add --user --if-not-exists flathub "$FLATHUB"
+
+      - name: Controlla versione e dati
+        run: |
+          VERSIONE="$(jq -r .version src-tauri/tauri.conf.json)"
+          echo "VERSIONE=$VERSIONE" >> "$GITHUB_ENV"
+          grep -q "<release version=\"$VERSIONE\"" "flatpak/$ID.metainfo.xml" ||
+            { echo "::error::Manca la versione $VERSIONE in flatpak/$ID.metainfo.xml"; exit 1; }
+          desktop-file-validate "flatpak/$ID.desktop"
+          appstreamcli validate --no-net "flatpak/$ID.metainfo.xml"
+
+      - name: Crea il pacchetto
+        run: |
+          dpkg-deb -x "$(find linux -name '*.deb' | head -1)" deb
+          install -Dm755 deb/usr/bin/SimpleHashCheck flatpak/ingresso/SimpleHashCheck
+          flatpak-builder --user --install-deps-from=flathub --default-branch=stable --force-clean \
+            --repo=archivio costruzione "flatpak/$ID.yml"
+          flatpak build-bundle --runtime-repo="$FLATHUB" archivio \
+            "SimpleHashCheck_${VERSIONE}_x86_64.flatpak" "$ID" stable
+
+      # Si installa e resta aperto 20 secondi (124 = l'ha chiuso timeout): se manca una libreria si chiude subito
+      - name: Prova il pacchetto
+        run: |
+          flatpak install --user -y --noninteractive "./SimpleHashCheck_${VERSIONE}_x86_64.flatpak"
+          flatpak info --user --show-permissions "$ID"
+          esito=0
+          timeout 20 xvfb-run -a dbus-run-session -- flatpak run "$ID" || esito=$?
+          if [ "$esito" != 124 ]; then echo "::error::Il pacchetto Flatpak si è chiuso da solo (codice $esito)"; exit 1; fi
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: simple-hash-check-flatpak
+          path: '*.flatpak'
+          if-no-files-found: error
+
   release:
     if: github.server_url == 'https://github.com' && startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: [build, flatpak]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -87,7 +146,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir uscita
-          find file -type f \( -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.dmg' \) -print0 |
+          find file -type f \( -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.flatpak' -o -name '*.dmg' \) -print0 |
             while IFS= read -r -d '' f; do n="$(basename "$f")"; cp "$f" "uscita/${n// /}"; done
           cd uscita
           sha256sum * > SHA256SUMS

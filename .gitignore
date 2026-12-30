@@ -4,6 +4,14 @@ src-tauri/gen/
 # Dati del programma, accanto all'eseguibile
 simple-hash-check.json
 simple-hash-check.json.tmp
+finestra.json
+finestra.json.tmp
 EBWebView/
 webview/
 portable
+# Pacchetto Flatpak: eseguibile copiato dalla build e cartelle di flatpak-builder
+flatpak/ingresso/
+.flatpak-builder/
+/archivio/
+/costruzione/
+*.flatpak

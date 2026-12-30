@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<!-- La scheda che si vede nei gestori dei programmi. A ogni versione nuova va aggiunta la sua riga in «releases»
+     (la build si ferma se manca). -->
+<component type="desktop-application">
+  <id>net.fribbynetwork.simplehashcheck</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Simple Hash Check</name>
+  <summary>Check downloaded files with SHA-256 and other hashes</summary>
+  <summary xml:lang="it">Controlla i file scaricati con SHA-256 e altre impronte</summary>
+  <summary xml:lang="es">Comprueba los archivos descargados con SHA-256 y otros hashes</summary>
+  <summary xml:lang="fr">Vérifier les fichiers téléchargés avec SHA-256 et d’autres empreintes</summary>
+  <summary xml:lang="de">Heruntergeladene Dateien mit SHA-256 und anderen Prüfsummen prüfen</summary>
+  <summary xml:lang="nl">Gedownloade bestanden controleren met SHA-256 en andere hashes</summary>
+  <developer id="net.fribbynetwork">
+    <name>fribbynetwork</name>
+  </developer>
+  <description>
+    <p>Drag files into the window, paste the hash published by the site you downloaded them from and a green or red box tells you at once whether they match.</p>
+    <p xml:lang="it">Trascini i file nella finestra, incolli l’impronta pubblicata dal sito da cui li hai scaricati e un riquadro verde o rosso ti dice subito se coincidono.</p>
+    <p xml:lang="es">Arrastras los archivos a la ventana, pegas el hash publicado por el sitio del que los has descargado y un recuadro verde o rojo te dice enseguida si coinciden.</p>
+    <p xml:lang="fr">Faites glisser les fichiers dans la fenêtre, collez l’empreinte publiée par le site d’où vous les avez téléchargés et un encadré vert ou rouge vous indique aussitôt s’ils correspondent.</p>
+    <p xml:lang="de">Zieh die Dateien ins Fenster, füge die Prüfsumme ein, die auf der Download-Website veröffentlicht ist, und ein grünes oder rotes Feld zeigt dir sofort, ob sie übereinstimmen.</p>
+    <p xml:lang="nl">Sleep de bestanden naar het venster, plak de hash die gepubliceerd is door de site waar je ze hebt gedownload en een groen of rood vak laat je meteen zien of ze overeenkomen.</p>
+    <ul>
+      <li>SHA-256, SHA-1 and MD5 on their own; SHA-512, BLAKE3 and CRC32 with a click</li>
+      <li xml:lang="it">SHA-256, SHA-1 e MD5 da sole; SHA-512, BLAKE3 e CRC32 con un clic</li>
+      <li xml:lang="es">SHA-256, SHA-1 y MD5 automáticamente; SHA-512, BLAKE3 y CRC32 con un clic</li>
+      <li xml:lang="fr">SHA-256, SHA-1 et MD5 automatiquement ; SHA-512, BLAKE3 et CRC32 en un clic</li>
+      <li xml:lang="de">SHA-256, SHA-1 und MD5 automatisch; SHA-512, BLAKE3 und CRC32 mit einem Klick</li>
+      <li xml:lang="nl">SHA-256, SHA-1 en MD5 automatisch; SHA-512, BLAKE3 en CRC32 met één klik</li>
+      <li>Checksum lists such as SHA256SUMS: all the files they name are checked</li>
+      <li xml:lang="it">Elenchi di impronte come SHA256SUMS: si controllano tutti i file che nominano</li>
+      <li xml:lang="es">Listas de hashes como SHA256SUMS: se comprueban todos los archivos que mencionan</li>
+      <li xml:lang="fr">Listes d’empreintes comme SHA256SUMS : tous les fichiers qui y figurent sont vérifiés</li>
+      <li xml:lang="de">Prüfsummenlisten wie SHA256SUMS: Alle darin genannten Dateien werden geprüft</li>
+      <li xml:lang="nl">Lijsten met hashes zoals SHA256SUMS: alle bestanden die erin staan, worden gecontroleerd</li>
+      <li>Comparison between two files</li>
+      <li xml:lang="it">Confronto fra due file</li>
+      <li xml:lang="es">Comparación entre dos archivos</li>
+      <li xml:lang="fr">Comparaison de deux fichiers</li>
+      <li xml:lang="de">Vergleich zweier Dateien</li>
+      <li xml:lang="nl">Twee bestanden met elkaar vergelijken</li>
+      <li>Recognises the original files of the programs published on daticloud.it (it can be turned off)</li>
+      <li xml:lang="it">Riconosce i file originali dei programmi pubblicati su daticloud.it (si può spegnere)</li>
+      <li xml:lang="es">Reconoce los archivos originales de los programas publicados en daticloud.it (se puede desactivar)</li>
+      <li xml:lang="fr">Reconnaît les fichiers originaux des programmes publiés sur daticloud.it (désactivable)</li>
+      <li xml:lang="de">Erkennt die Originaldateien der auf daticloud.it veröffentlichten Programme (abschaltbar)</li>
+      <li xml:lang="nl">Herkent de originele bestanden van de programma’s op daticloud.it (kan worden uitgeschakeld)</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">net.fribbynetwork.simplehashcheck.desktop</launchable>
+  <url type="homepage">https://www.daticloud.it/simple-hash-check/</url>
+  <url type="bugtracker">https://github.com/fribbynetwork/simple-hash-check/issues</url>
+  <url type="vcs-browser">https://github.com/fribbynetwork/simple-hash-check</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#fde9b8</color>
+    <color type="primary" scheme_preference="dark">#5a3d06</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-28"/>
+  </releases>
+</component>

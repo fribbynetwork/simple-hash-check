@@ -23,7 +23,7 @@ rosso ti dice subito se coincidono. Funziona su Windows, macOS e Linux; su Windo
   (`SHA256 (nome) = impronta`). L'elenco non può indicare file fuori dalla sua cartella.
 - Pulsante **Copia** accanto a ogni impronta.
 - **Programmi di daticloud.it**: riconosce i file originali dei programmi pubblicati su daticloud.it (vedi sotto).
-- Interfaccia in **italiano e inglese**, tema chiaro e scuro.
+- Interfaccia in **italiano, inglese, spagnolo, francese, tedesco e olandese**, tema chiaro e scuro.
 
 ## Il controllo su daticloud.it
 
@@ -50,12 +50,38 @@ una finestra propone **Scarica** (apre la pagina del programma su daticloud.it, 
 preso dalla risposta), **Più tardi** o **Salta questa versione**. Il controllo si spegne nelle Impostazioni, dove c'è
 anche **Controlla ora**.
 
+## Linux: AppImage, .deb o Flatpak
+
+Il Flatpak funziona su tutte le distribuzioni con `flatpak` (su Linux Mint c'è già) e si può installare in due modi.
+In tutti e due i casi il runtime GNOME arriva da Flathub la prima volta.
+
+- **Dall'archivio di daticloud.it**, firmato: le versioni nuove arrivano con gli aggiornamenti degli altri programmi o
+  con `flatpak update`.
+
+  ```bash
+  flatpak install https://flatpak.daticloud.it/simple-hash-check.flatpakref
+  ```
+
+- **Dal file `.flatpak`** della pagina delle release: si apre con il gestore dei programmi oppure con il comando qui
+  sotto. Non si aggiorna da solo: per una versione nuova si scarica e si apre il file nuovo.
+
+  ```bash
+  flatpak install ./SimpleHashCheck_0.1.0_x86_64.flatpak
+  ```
+
+Il pacchetto può **leggere** i tuoi file ma non modificarli: gli serve per le cartelle trascinate e per i file accanto a
+un `SHA256SUMS`. I file in `/tmp` e nelle cartelle di sistema non li vede.
+
 ## Dove stanno le impostazioni
 
 Su Windows il programma è sempre portatile: `simple-hash-check.json` ed `EBWebView\` (il motore web) stanno accanto
 all'eseguibile. Su Linux e macOS vanno in `~/.local/share/simple-hash-check` e
 `~/Library/Application Support/SimpleHashCheck`; con un file vuoto chiamato `portable` accanto al programma restano
-accanto anche lì.
+accanto anche lì. Con il Flatpak stanno in
+`~/.var/app/net.fribbynetwork.simplehashcheck/data/simple-hash-check`.
+
+`finestra.json` ricorda com'era la finestra: misure, posizione e se era massimizzata. Cancellandolo, il programma si
+riapre con le misure di partenza. Su Linux con Wayland la posizione la decide il sistema.
 
 ## Sistemi
 

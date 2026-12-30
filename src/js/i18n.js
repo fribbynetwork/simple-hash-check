@@ -70,6 +70,7 @@ const T = {
     'upd.section': 'Aggiornamenti',
     'upd.title': 'Nuova versione disponibile',
     'upd.text': 'È disponibile Simple Hash Check {0}: tu hai la {1}.\n\nScaricala da daticloud.it e mettila al posto di quella vecchia, nella stessa cartella: le impostazioni restano.',
+    'upd.text_flatpak': 'È disponibile Simple Hash Check {0}: tu hai la {1}.\n\nSe l’hai installato dall’archivio Flatpak di daticloud.it, si aggiorna con gli altri programmi dal gestore degli aggiornamenti oppure con «flatpak update». Se l’hai installato da un file .flatpak, scarica quello nuovo e aprilo. Le impostazioni restano.',
     'upd.download': 'Scarica',
     'upd.later': 'Più tardi',
     'upd.skip': 'Salta questa versione',
@@ -166,6 +167,7 @@ const T = {
     'upd.section': 'Updates',
     'upd.title': 'New version available',
     'upd.text': 'Simple Hash Check {0} is available: you have {1}.\n\nDownload it from daticloud.it and put it in place of the old one, in the same folder: the settings are kept.',
+    'upd.text_flatpak': 'Simple Hash Check {0} is available: you have {1}.\n\nIf you installed it from the daticloud.it Flatpak repository, it is updated with your other programs by the update manager or with “flatpak update”. If you installed it from a .flatpak file, download the new one and open it. The settings are kept.',
     'upd.download': 'Download',
     'upd.later': 'Later',
     'upd.skip': 'Skip this version',
@@ -196,18 +198,22 @@ const T = {
   }
 };
 
-let lingua = 'it';
+// Le lingue dell'interfaccia, con il formato di date e numeri. I testi delle altre stanno in js/lingue/
+const LINGUE = { it: 'it-IT', en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL' };
+let lingua = 'en';
 
 /** Il testo di una chiave; {0}, {1}… sono sostituiti dagli argomenti */
 function t(chiave, ...arg) {
-  let s = (T[lingua] && T[lingua][chiave]) ?? T.it[chiave] ?? chiave;
+  let s = (T[lingua] && T[lingua][chiave]) ?? T.en[chiave] ?? chiave;
   arg.forEach((a, i) => { s = s.split('{' + i + '}').join(String(a)); });
   return s;
 }
 
+/** «auto» segue la lingua del sistema; se il programma non ce l'ha, inglese */
 function sceltaLingua(impostata) {
-  if (impostata === 'it' || impostata === 'en') return impostata;
-  return (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en';
+  if (LINGUE[impostata]) return impostata;
+  const sistema = (navigator.language || 'en').toLowerCase().split('-')[0];
+  return LINGUE[sistema] ? sistema : 'en';
 }
 
 /** Mette i testi negli elementi con data-i, data-i-ph e data-i-title */

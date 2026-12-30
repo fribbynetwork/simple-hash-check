@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Simple Hash Check
+Comment=Check downloaded files with SHA-256 and other hashes
+Comment[it]=Controlla i file scaricati con SHA-256 e altre impronte
+Comment[es]=Comprueba los archivos descargados con SHA-256 y otros hashes
+Comment[fr]=Vérifier les fichiers téléchargés avec SHA-256 et d’autres empreintes
+Comment[de]=Heruntergeladene Dateien mit SHA-256 und anderen Prüfsummen prüfen
+Comment[nl]=Gedownloade bestanden controleren met SHA-256 en andere hashes
+Exec=SimpleHashCheck %F
+Icon=net.fribbynetwork.simplehashcheck
+Terminal=false
+Categories=Utility;
+Keywords=hash;checksum;sha256;md5;verify;
+Keywords[it]=impronta;checksum;sha256;md5;verifica;
+Keywords[es]=hash;checksum;sha256;md5;verificar;
+Keywords[fr]=empreinte;checksum;sha256;md5;vérification;
+Keywords[de]=Prüfsumme;Hash;Checksumme;sha256;md5;prüfen;
+Keywords[nl]=hash;checksum;controlesom;sha256;md5;verifiëren;
+StartupWMClass=SimpleHashCheck

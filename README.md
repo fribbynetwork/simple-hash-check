@@ -23,7 +23,7 @@ at once whether they match. It runs on Windows, macOS and Linux and, on Windows,
   The list cannot point outside its folder.
 - **Copy** button next to every hash.
 - **daticloud.it programs**: recognizes the original files of the programs published on daticloud.it (see below).
-- Interface in **Italian and English**, light and dark theme.
+- Interface in **Italian, English, Spanish, French, German and Dutch**, light and dark theme.
 
 ## The daticloud.it check
 
@@ -49,12 +49,38 @@ window offers **Download** (it opens the program's page on daticloud.it, an addr
 taken from the answer), **Later** or **Skip this version**. The check can be turned off in Settings, where there is
 also **Check now**.
 
+## Linux: AppImage, .deb or Flatpak
+
+The Flatpak works on every distribution that has `flatpak` (Linux Mint already does) and can be installed in two ways.
+In both cases the GNOME runtime comes from Flathub the first time.
+
+- **From the daticloud.it repository**, signed: new versions arrive with the updates of your other programs or with
+  `flatpak update`.
+
+  ```bash
+  flatpak install https://flatpak.daticloud.it/simple-hash-check.flatpakref
+  ```
+
+- **From the `.flatpak` file** on the releases page: open it with your software manager or with the command below. It
+  does not update by itself: for a new version, download and open the new file.
+
+  ```bash
+  flatpak install ./SimpleHashCheck_0.1.0_x86_64.flatpak
+  ```
+
+The package can **read** your files but not change them: it needs this for dragged folders and for the files next to a
+`SHA256SUMS`. It does not see the files in `/tmp` and in the system folders.
+
 ## Where the settings are
 
 On Windows the program is always portable: `simple-hash-check.json` and `EBWebView\` (the web engine) are next to the
 executable. On Linux and macOS they go to `~/.local/share/simple-hash-check` and
 `~/Library/Application Support/SimpleHashCheck`; with an empty file named `portable` next to the program they stay next
-to it there too.
+to it there too. With the Flatpak they are in
+`~/.var/app/net.fribbynetwork.simplehashcheck/data/simple-hash-check`.
+
+`finestra.json` remembers the window: size, position and whether it was maximized. Delete it and the program opens with
+its initial size again. On Linux with Wayland the system decides the position.
 
 ## Platforms
 
